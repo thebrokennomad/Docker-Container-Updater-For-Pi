@@ -1,0 +1,12 @@
+{
+ "alert_only": [],
+ "ignore": [],
+ "update_last": [],
+ "addresses": {},
+ "test_all_addresses_after": [],
+ "gotify_url": "",
+ "system_docker": true,
+ "rootless_users": [],
+ "keep_backups": 3,
+ "max_data_gb": 10
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily container update run
+
+[Timer]
+OnCalendar=*-*-* 05:00:00
+AccuracySec=1s
+# A run missed because the Pi was off waits for the next morning instead of starting mid-day.
+Persistent=false
+
+[Install]
+WantedBy=timers.target

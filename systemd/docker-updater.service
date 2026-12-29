@@ -1,0 +1,13 @@
+[Unit]
+Description=Check Docker containers for updates and install them safely
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/docker-updater/docker_updater.py run
+# Rolls back if the run was killed part-way. Does nothing after a normal run.
+ExecStopPost=/opt/docker-updater/docker_updater.py recover
+TimeoutStartSec=2h
+TimeoutStopSec=30min
+Nice=10

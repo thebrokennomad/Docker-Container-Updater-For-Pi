@@ -1,0 +1,12 @@
+[Unit]
+Description=Roll back a container update that was cut short by a restart or power cut
+Wants=network-online.target
+After=network-online.target docker.service
+ConditionPathExists=/var/lib/docker-updater/state.json
+
+[Service]
+Type=oneshot
+ExecStart=/opt/docker-updater/docker_updater.py recover
+
+[Install]
+WantedBy=multi-user.target
